@@ -1,0 +1,159 @@
+{
+ "format": "cinga-integrity-vectors-0.1",
+ "device_id": "AA00000000000001",
+ "blocks": [
+  {
+   "index": 0,
+   "hashed_text": "{\"Block\": {\"Connection\": {}, \"Device\": {\"Device_IP\": \"MQTT\", \"ICCID\": \"89900000000000000\", \"ID\": \"AA00000000000001\", \"IMEI\": \"351234567890123\"}, \"Energy\": {}, \"Environment\": {}, \"TimeStamp\": \"2026-12-18 10:00:00\"}, \"Create_Time\": \"2026-12-18T07:00:00.100000Z\", \"Device_ID\": \"AA00000000000001\", \"ID\": 101, \"Index\": 0, \"Previous_Hash\": \"0\", \"Proof_Code\": 1}",
+   "sha256": "0d53a75389d2f6ccb0c303777b910d3bcf1b533ea62418c8d35e17eb4dfde363"
+  },
+  {
+   "index": 1,
+   "hashed_text": "{\"Block\": {\"Connection\": {\"RSSI\": 26.0}, \"Device\": {\"Device_IP\": \"MQTT\", \"ICCID\": \"89900000000000000\", \"ID\": \"AA00000000000001\", \"IMEI\": \"351234567890123\", \"Status\": 1.0}, \"Energy\": {\"IRMS_R\": 1e-05, \"VRMS_R\": 230.5}, \"Environment\": {\"PCB_T\": 6.79}, \"TimeStamp\": \"2026-12-18 10:05:00\"}, \"Create_Time\": \"2026-12-18T07:05:00.200000Z\", \"Device_ID\": \"AA00000000000001\", \"ID\": 102, \"Index\": 1, \"Previous_Hash\": \"0d53a75389d2f6ccb0c303777b910d3bcf1b533ea62418c8d35e17eb4dfde363\", \"Proof_Code\": 1}",
+   "sha256": "82f3f358566cd9ace1fe5f052409a8746191aaa84839cd821142637ec3d20500"
+  },
+  {
+   "index": 2,
+   "hashed_text": "{\"Block\": {\"Connection\": {\"RSSI\": 25.0}, \"Device\": {\"Device_IP\": \"MQTT\", \"ICCID\": \"89900000000000000\", \"ID\": \"AA00000000000001\", \"IMEI\": \"351234567890123\", \"Status\": 1.0}, \"Energy\": {\"IRMS_R\": 0.5, \"VRMS_R\": 231.0}, \"Environment\": {\"PCB_T\": 6.8}, \"TimeStamp\": \"2026-12-18 10:10:00\"}, \"Create_Time\": \"2026-12-18T07:10:00.300000Z\", \"Device_ID\": \"AA00000000000001\", \"ID\": 103, \"Index\": 2, \"Previous_Hash\": \"82f3f358566cd9ace1fe5f052409a8746191aaa84839cd821142637ec3d20500\", \"Proof_Code\": 6}",
+   "sha256": "1b34132f7d854de14aa8641759f57645c2b73a0793ba541d1062bfb1602daf26"
+  }
+ ],
+ "proof_rule": "sha256(str(proof**2 - previous_proof**2 + index) + json.dumps(Block, sort_keys=True)) starts with '0'",
+ "proof_hashes": [
+  "0cc976ed847a9887f9e4cc7305b4b2721ced401973a227aa47f1a1886c491aab",
+  "0fb29ad5b1cb73c574c7d95a45e87bc9ea103dfe367287182c5fca645a417370"
+ ],
+ "merkle": {
+  "leaf_formula": "sha256(0x00 || device_id || 0x00 || head_index || 0x00 || head_hash)",
+  "leaves": [
+   "b7e12756dfcd088247b404de81114d29e5375444f00a55b0bcfd18667ed93112",
+   "8d6114850b83f093a73ffed71db47a591e9736b59b5f01c420fcca37a32186fc",
+   "450d7f01504553f4bb682ecbb45055a72feb4aa8587009ca4907183c59c4de8a"
+  ],
+  "leaf_device_order": [
+   "11000000000000AA",
+   "AA00000000000001",
+   "FF000000000000BB"
+  ],
+  "root": "5bee408e611968944ae41311e5f4ee20d462b8f723e29bedc1438789aa620a4c",
+  "path_for_AA00000000000001": [
+   {
+    "Side": "L",
+    "Hash": "b7e12756dfcd088247b404de81114d29e5375444f00a55b0bcfd18667ed93112"
+   },
+   {
+    "Side": "R",
+    "Hash": "450d7f01504553f4bb682ecbb45055a72feb4aa8587009ca4907183c59c4de8a"
+   }
+  ]
+ },
+ "ots_root_file": {
+  "name": "anchor.txt",
+  "content": "5bee408e611968944ae41311e5f4ee20d462b8f723e29bedc1438789aa620a4c",
+  "sha256_of_file": "790b50e39487512822f744d7b6211cf4b9f79370a7991f2d0533397016caa055"
+ },
+ "v1": {
+  "hash": "sha256(b'CINGA-BLOCK-V1\\x00' || JCS(record))",
+  "proof_rule": "sha256(str(proof**2 - previous_proof**2 + index) + JCS(Block)) starts with '0'",
+  "packet": {
+   "text": "{\"a\":1}",
+   "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862"
+  },
+  "blocks": [
+   {
+    "record": {
+     "Format": 1,
+     "Device_ID": "AA00000000000001",
+     "Index": 0,
+     "Block": {
+      "TimeStamp": "2026-12-18 10:00:00",
+      "Device": {
+       "ID": "AA00000000000001",
+       "IMEI": "351234567890123",
+       "ICCID": "89900000000000000",
+       "Device_IP": "MQTT"
+      },
+      "Connection": {},
+      "Environment": {},
+      "Energy": {}
+     },
+     "Proof_Code": 1,
+     "Previous_Hash": "0",
+     "Create_Time": "2026-12-18T07:00:00.100000Z"
+    },
+    "hashed_text": "{\"Block\":{\"Connection\":{},\"Device\":{\"Device_IP\":\"MQTT\",\"ICCID\":\"89900000000000000\",\"ID\":\"AA00000000000001\",\"IMEI\":\"351234567890123\"},\"Energy\":{},\"Environment\":{},\"TimeStamp\":\"2026-12-18 10:00:00\"},\"Create_Time\":\"2026-12-18T07:00:00.100000Z\",\"Device_ID\":\"AA00000000000001\",\"Format\":1,\"Index\":0,\"Previous_Hash\":\"0\",\"Proof_Code\":1}",
+    "sha256": "ca54bed7eac5ea8eb4a10ed27741f7584d65281e55863f448cd30c5a0c25570b",
+    "previous_proof": 1
+   },
+   {
+    "record": {
+     "Format": 1,
+     "Device_ID": "AA00000000000001",
+     "Index": 1,
+     "Block": {
+      "TimeStamp": "2026-12-18 10:05:00",
+      "Device": {
+       "ID": "AA00000000000001",
+       "IMEI": "351234567890123",
+       "ICCID": "89900000000000000",
+       "Device_IP": "MQTT",
+       "Status": 1.0
+      },
+      "Connection": {
+       "RSSI": 26.0
+      },
+      "Environment": {
+       "PCB_T": 6.79
+      },
+      "Energy": {
+       "VRMS_R": 230.5,
+       "IRMS_R": 1e-05,
+       "FQ": 50.0
+      },
+      "Packet_Hash": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862"
+     },
+     "Proof_Code": 27,
+     "Previous_Hash": "ca54bed7eac5ea8eb4a10ed27741f7584d65281e55863f448cd30c5a0c25570b",
+     "Create_Time": "2026-12-18T07:05:00.200000Z"
+    },
+    "hashed_text": "{\"Block\":{\"Connection\":{\"RSSI\":26},\"Device\":{\"Device_IP\":\"MQTT\",\"ICCID\":\"89900000000000000\",\"ID\":\"AA00000000000001\",\"IMEI\":\"351234567890123\",\"Status\":1},\"Energy\":{\"FQ\":50,\"IRMS_R\":0.00001,\"VRMS_R\":230.5},\"Environment\":{\"PCB_T\":6.79},\"Packet_Hash\":\"015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862\",\"TimeStamp\":\"2026-12-18 10:05:00\"},\"Create_Time\":\"2026-12-18T07:05:00.200000Z\",\"Device_ID\":\"AA00000000000001\",\"Format\":1,\"Index\":1,\"Previous_Hash\":\"ca54bed7eac5ea8eb4a10ed27741f7584d65281e55863f448cd30c5a0c25570b\",\"Proof_Code\":27}",
+    "sha256": "e0d218be88661efbbbbcce7b51f09dccbd6944b91e02f6be8aa778f3d0c05169",
+    "previous_proof": 1
+   },
+   {
+    "record": {
+     "Format": 1,
+     "Device_ID": "AA00000000000001",
+     "Index": 2,
+     "Block": {
+      "TimeStamp": "2026-12-18 10:10:00",
+      "Device": {
+       "ID": "AA00000000000001",
+       "IMEI": "351234567890123",
+       "ICCID": "89900000000000000",
+       "Device_IP": "MQTT",
+       "Status": 1.0
+      },
+      "Connection": {
+       "RSSI": 26.0
+      },
+      "Environment": {
+       "PCB_T": 6.79
+      },
+      "Energy": {
+       "VRMS_R": 231.0,
+       "IRMS_R": 0.5
+      },
+      "Packet_Hash": "0ab1a6d394cd30195f0642b67ae1180c375ffadf5dd7f39c390668b5fdb6da93"
+     },
+     "Proof_Code": 1,
+     "Previous_Hash": "e0d218be88661efbbbbcce7b51f09dccbd6944b91e02f6be8aa778f3d0c05169",
+     "Create_Time": "2026-12-18T07:10:00.300000Z"
+    },
+    "hashed_text": "{\"Block\":{\"Connection\":{\"RSSI\":26},\"Device\":{\"Device_IP\":\"MQTT\",\"ICCID\":\"89900000000000000\",\"ID\":\"AA00000000000001\",\"IMEI\":\"351234567890123\",\"Status\":1},\"Energy\":{\"IRMS_R\":0.5,\"VRMS_R\":231},\"Environment\":{\"PCB_T\":6.79},\"Packet_Hash\":\"0ab1a6d394cd30195f0642b67ae1180c375ffadf5dd7f39c390668b5fdb6da93\",\"TimeStamp\":\"2026-12-18 10:10:00\"},\"Create_Time\":\"2026-12-18T07:10:00.300000Z\",\"Device_ID\":\"AA00000000000001\",\"Format\":1,\"Index\":2,\"Previous_Hash\":\"e0d218be88661efbbbbcce7b51f09dccbd6944b91e02f6be8aa778f3d0c05169\",\"Proof_Code\":1}",
+    "sha256": "984e19375119a59baf0d473469edc72d3cc95d118436d57b7db6307fd6798c7a",
+    "previous_proof": 27
+   }
+  ]
+ }
+}
