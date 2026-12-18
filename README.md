@@ -37,7 +37,7 @@ It shows that the exported records were **not altered since the stamped time**: 
 
 ## Witnesses
 
-An independent party (a university, an engineering body, a utility) can run a witness: it pins the operator's public key, keeps its own log of the checkpoints it sees and cosigns them. See SPEC.md section 8 and `node witness/witness.js` (header of the file). If you would like to act as a witness, open an issue.
+The signing key is published in [`KEYS.md`](KEYS.md). An independent party (a university, an engineering body, a utility) can run a witness: it pins the operator's public key, keeps its own log of the checkpoints it sees and cosigns them. See SPEC.md section 8 and `node witness/witness.js` (header of the file). If you would like to act as a witness, open an issue.
 
 ## Status
 
