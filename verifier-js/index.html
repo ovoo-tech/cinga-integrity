@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the page cannot send anything anywhere: no network requests, no form posts -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<title>Cinga Integrity Format - verify an evidence bundle</title>
+<style>
+	body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1b1f24; }
+	#drop { border: 2px dashed #8a94a0; border-radius: 10px; padding: 2.2rem 1rem; text-align: center; cursor: pointer; }
+	#drop.over { background: #eef4ff; border-color: #2f6fed; }
+	pre { background: #f6f8fa; padding: 1rem; border-radius: 8px; white-space: pre-wrap; word-break: break-word; }
+	.PASS { color: #1a7f37; } .FAIL { color: #cf222e; font-weight: 600; } .NOTE { color: #6a737d; }
+	.limit { font-size: 13px; color: #57606a; }
+	#result { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>Verify an evidence bundle</h1>
+<p>Drop a <code>cinga-integrity-evidence</code> JSON file here. It is checked <strong>in this page, on your computer</strong>: nothing is uploaded (the page is not allowed to make network requests). Specification and Python verifier: <a href="https://github.com/ovoo-tech/cinga-integrity">ovoo-tech/cinga-integrity</a>.</p>
+<div id="drop" tabindex="0">Drop the file here, or click to choose it<input id="file" type="file" accept=".json,application/json" hidden></div>
+<div id="result"></div>
+<p class="limit">These checks show the records were not altered since the stamped time. They do not show the measurements were true, that a packet came from the device, or legal evidentiary value. The Bitcoin block header and the time-stamp authority's signature are checked with <code>ots verify</code> and <code>openssl ts -verify</code> (see the notes in the result).</p>
+<script src="integrity-verify.js"></script>
+<script>
+	const drop = document.getElementById("drop"), input = document.getElementById("file"), out = document.getElementById("result");
+	const show = (html) => { out.innerHTML = html; };
+	const escape = (text) => text.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+	async function run(file) {
+		let bundle;
+		try { bundle = JSON.parse(await file.text()); } catch (e) { show('<pre class="FAIL">This file is not valid JSON.</pre>'); return; }
+		const report = await CingaIntegrity.verify(bundle);
+		const lines = report.lines.map((l) => `<span class="${l.status}">[${l.status}] ${escape(l.message)}</span>`).join("\n");
+		show(`<h2 class="${report.failed ? "FAIL" : "PASS"}">${report.failed ? "A check failed" : "Every check that could run passed"}</h2><pre>${lines}</pre>`);
+	}
+	drop.addEventListener("click", () => input.click());
+	drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") input.click(); });
+	input.addEventListener("change", () => input.files[0] && run(input.files[0]));
+	drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+	drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+	drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); e.dataTransfer.files[0] && run(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
