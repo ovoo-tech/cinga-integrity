@@ -59,3 +59,21 @@ Format v1 removes the dependence on a Python serialization and on a database id.
 - Proof rule: `SHA-256(str(Proof_Code^2 - previous_proof^2 + Index) || JCS(Block))` starts with `"0"`.
 - `Block.Packet_Hash` (optional) = SHA-256 of the raw packet text exactly as received and stored; it is the commitment to what the device sent.
 
+## 8. Signed checkpoints and witnesses
+
+A **checkpoint** is the Merkle root of one stamp (the hourly OpenTimestamps one, or the daily RFC 3161 one) as a [C2SP signed note](https://c2sp.org/signed-note), signed with an Ed25519 key. It contains only hashes: no device, organization or measurement.
+
+```
+cinga-integrity/hourly            <- origin: cinga-integrity/hourly | cinga-integrity/daily
+12                                <- number of leaves in the stamped tree
+W+5AjmEZaJRK5BMR5fTuINRiuPcj4pvt  <- the root, base64 of the 32 bytes (the same root the stamp commits to)
+time 2026-12-18T09:00:00Z         <- the slot (hourly) or the time the TSA stamped (daily), UTC
+                                  <- blank line
+— cinga.example <base64>          <- one signature line per signer: em dash, name, base64( 4-byte key id || 64-byte Ed25519 signature over the four lines above, final newline included )
+```
+
+Key id = first 4 bytes of `SHA-256(name || "\n" || 0x01 || 32-byte public key)`. Test vector with a cosigned note: `vectors/vectors.json`, key `checkpoint`.
+
+A **witness** is an independent party. It fetches the checkpoint, checks the operator's signature against a public key it pinned, writes `(origin, time, size, root)` to its own append-only log, and adds its own signature line over the same four lines (a cosignature). If the operator ever shows another root for a slot the witness already logged, the witness reports a conflict instead of recording it. What the witness adds: a customer can ask the witness, not the operator, which root existed at that time. It does not make the measurements true, and it does not replace the Bitcoin and RFC 3161 stamps; it makes a rewritten history show up in a place the operator does not control. The reference witness is [`witness/witness.js`](witness/witness.js).
+
+The roots of different slots are independent trees (each covers the chains that changed in that hour), so there is no consistency proof between checkpoints, only "this slot had this root".
